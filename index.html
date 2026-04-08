@@ -680,6 +680,17 @@ const BREADCRUMBS = {
   'support': ['Our office', 'Support'],
 };
 
+const PARENT_MAP = {
+  'dispatch': 'our-trips', 'fleet-calendar': 'our-trips', 'fleet-map': 'our-trips',
+  'availability': 'our-trips', 'charter': 'our-trips', 'shuttle': 'our-trips',
+  'all-buses': 'our-buses', 'bus-types': 'our-buses', 'maintenance': 'our-buses',
+  'all-drivers': 'our-drivers', 'driver-blocks': 'our-drivers', 'driver-onboarding': 'our-drivers',
+  'inbox': 'our-riders', 'customers': 'our-riders',
+  'payments': 'our-office', 'reports': 'our-office', 'pricing': 'our-office',
+  'team': 'our-office', 'integrations': 'our-office', 'settings': 'our-office',
+  'audit': 'our-office', 'support': 'our-office',
+};
+
 let currentRoute = 'my-day';
 let charterTab = 'bookings';
 let shuttleTab = 'departures';
@@ -1066,6 +1077,13 @@ function renderPlaceholder(title, sub) {
 
 function navigate(route) {
   currentRoute = route;
+
+  const parentId = PARENT_MAP[route];
+  if (parentId) {
+    document.getElementById(parentId + '-children').classList.add('visible');
+    document.querySelector(`[data-expand="${parentId}"]`).classList.add('expanded');
+  }
+
   const content = document.getElementById('content');
   const renderer = ROUTES[route] || (() => renderPlaceholder(route, ''));
   content.innerHTML = renderer();
@@ -1115,10 +1133,6 @@ document.addEventListener('click', e => {
 Object.defineProperty(window, 'charterTab', { get: () => charterTab, set: v => charterTab = v });
 Object.defineProperty(window, 'shuttleTab', { get: () => shuttleTab, set: v => shuttleTab = v });
 Object.defineProperty(window, 'reportsTab', { get: () => reportsTab, set: v => reportsTab = v });
-
-document.querySelectorAll('.nav-item.parent').forEach(el => {
-  el.click();
-});
 
 navigate('my-day');
 </script>
